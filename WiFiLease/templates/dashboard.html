@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | WiFiLease{% endblock %}{% block breadcrumb %}Dashboard{% endblock %}
+{% block content %}
+<div class="page-heading"><div><div class="eyebrow">Network overview</div><h1>Dashboard</h1><p>Monitor packages, vouchers and customer connectivity activity.</p></div><a class="btn" href="{{ url_for('packages') }}">＋ Create package</a></div>
+<section class="grid">
+<div class="stat-card"><div class="stat-top">Registered customers <span class="stat-icon">♙</span></div><strong class="stat-value">{{ stats.customers }}</strong><div class="stat-foot">Customer accounts</div></div>
+<div class="stat-card"><div class="stat-top">Active packages <span class="stat-icon">◫</span></div><strong class="stat-value">{{ stats.packages }}</strong><div class="stat-foot">Packages available for sale</div></div>
+<div class="stat-card"><div class="stat-top">Available vouchers <span class="stat-icon">▤</span></div><strong class="stat-value">{{ stats.available_vouchers }}</strong><div class="stat-foot">Unused access codes</div></div>
+<div class="stat-card"><div class="stat-top">Active sessions <span class="stat-icon">◷</span></div><strong class="stat-value">{{ stats.active_sessions }}</strong><div class="stat-foot">Currently active in the prototype</div></div>
+</section>
+<section class="panel"><div class="panel-head"><div><h2>Recent customer sessions</h2><p class="panel-sub">Latest voucher activations</p></div><a class="btn secondary small" href="{{ url_for('sessions') }}">View all sessions →</a></div>
+<div class="table-wrap"><table><thead><tr><th>Customer</th><th>Username</th><th>Package</th><th>Voucher</th><th>Status</th></tr></thead><tbody>
+{% for session in recent_sessions %}<tr><td><strong>{{ session.full_name or "Not provided" }}</strong></td><td>{{ session.username }}</td><td>{{ session.package_name }}</td><td>{{ session.code }}</td><td><span class="badge {{ session.status }}">{{ session.status }}</span></td></tr>
+{% else %}<tr><td class="empty" colspan="5">No customer sessions yet. Activate a voucher to see activity here.</td></tr>{% endfor %}
+</tbody></table></div></section>
+<section class="panel"><div class="panel-head"><div><h2>Quick actions</h2><p class="panel-sub">Common administration tasks</p></div></div><div class="quick-actions"><a class="btn secondary" href="{{ url_for('packages') }}">Manage packages</a><a class="btn secondary" href="{{ url_for('vouchers') }}">Generate voucher</a><a class="btn secondary" href="{{ url_for('login') }}">Customer activation</a><a class="btn secondary" href="{{ url_for('sessions') }}">Monitor sessions</a></div></section>
+{% endblock %}

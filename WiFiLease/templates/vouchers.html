@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Vouchers | WiFiLease{% endblock %}{% block breadcrumb %}Vouchers{% endblock %}
+{% block content %}
+<div class="page-heading"><div><div class="eyebrow">Access credentials</div><h1>Voucher management</h1><p>Generate unique access codes and keep track of their redemption status.</p></div></div>
+<section class="panel"><div class="panel-head"><div><h2>Generate a voucher</h2><p class="panel-sub">Choose which package the new voucher should activate.</p></div></div>
+{% if packages %}<form method="POST"><div class="form-grid"><div class="field"><label for="package_id">Select package</label><select name="package_id" id="package_id" required><option value="">Choose a package</option>{% for package in packages %}{% if package.is_active == 1 %}<option value="{{ package.id }}">{{ package.name }} · UGX {{ "%.2f"|format(package.price) }}</option>{% endif %}{% endfor %}</select></div></div><button class="btn" type="submit">＋ Generate voucher</button></form>{% else %}<p class="panel-sub">No packages are available yet. Create a package first.</p><a class="btn" href="{{ url_for('packages') }}">Go to packages</a>{% endif %}
+</section>
+<section class="panel"><div class="panel-head"><div><h2>Generated vouchers</h2><p class="panel-sub">Use the voucher code to activate a customer's package.</p></div><span class="badge">{{ vouchers|length }} total</span></div>
+<div class="table-wrap"><table><thead><tr><th>Voucher code</th><th>Package</th><th>Type</th><th>Price</th><th>Status</th></tr></thead><tbody>
+{% for voucher in vouchers %}<tr><td><strong style="font-family:monospace;letter-spacing:.5px">{{ voucher.code }}</strong></td><td>{{ voucher.package_name }}</td><td>{{ "Time" if voucher.package_type == "time" else "Data" }}</td><td>UGX {{ "%.2f"|format(voucher.price) }}</td><td><span class="badge {{ 'used' if voucher.is_used == 1 else 'available' }}">{{ "Used" if voucher.is_used == 1 else "Available" }}</span></td></tr>
+{% else %}<tr><td class="empty" colspan="5">No vouchers generated yet.</td></tr>{% endfor %}
+</tbody></table></div></section>
+{% endblock %}

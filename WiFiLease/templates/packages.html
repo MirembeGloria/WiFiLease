@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Packages | WiFiLease{% endblock %}{% block breadcrumb %}Packages{% endblock %}
+{% block content %}
+<div class="page-heading"><div><div class="eyebrow">Product configuration</div><h1>Package management</h1><p>Create time-based or data-based Wi-Fi access packages.</p></div></div>
+<section class="panel"><div class="panel-head"><div><h2>Create a package</h2><p class="panel-sub">Set the allowance and price customers will receive.</p></div></div>
+<form method="POST"><div class="form-grid">
+<div class="field"><label for="name">Package name</label><input id="name" type="text" name="name" placeholder="e.g. Daily Connect" required></div>
+<div class="field"><label for="package_type">Package type</label><select name="package_type" id="package_type" onchange="updateFields()" required><option value="">Select package type</option><option value="time">Time-based</option><option value="data">Data-based</option></select></div>
+<div class="field" id="time_field" style="display:none"><label for="duration_minutes">Duration (minutes)</label><input id="duration_minutes" type="number" name="duration_minutes" min="1" placeholder="e.g. 1440"></div>
+<div class="field" id="data_field" style="display:none"><label for="data_limit_mb">Data limit (MB)</label><input id="data_limit_mb" type="number" name="data_limit_mb" min="1" placeholder="e.g. 2048"></div>
+<div class="field"><label for="price">Price (UGX)</label><input id="price" type="number" name="price" min="1" step="0.01" placeholder="e.g. 5000" required></div>
+</div><button class="btn" type="submit">＋ Create package</button></form></section>
+<section class="panel"><div class="panel-head"><div><h2>Configured packages</h2><p class="panel-sub">Packages currently stored in WiFiLease.</p></div><span class="badge">{{ packages|length }} total</span></div>
+<div class="table-wrap"><table><thead><tr><th>Package</th><th>Type</th><th>Allowance</th><th>Price</th><th>Status</th></tr></thead><tbody>
+{% for package in packages %}<tr><td><strong>{{ package.name }}</strong></td><td>{{ "Time-based" if package.package_type == "time" else "Data-based" }}</td><td>{% if package.package_type == "time" %}{{ package.duration_minutes }} minutes{% else %}{{ package.data_limit_mb }} MB{% endif %}</td><td>UGX {{ "%.2f"|format(package.price) }}</td><td><span class="badge {{ 'active' if package.is_active == 1 else 'expired' }}">{{ "Active" if package.is_active == 1 else "Inactive" }}</span></td></tr>
+{% else %}<tr><td class="empty" colspan="5">No packages yet. Use the form above to create your first package.</td></tr>{% endfor %}
+</tbody></table></div></section>
+<script>function updateFields(){const t=document.getElementById("package_type").value;document.getElementById("time_field").style.display=t==="time"?"block":"none";document.getElementById("data_field").style.display=t==="data"?"block":"none";}</script>
+{% endblock %}

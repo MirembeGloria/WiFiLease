@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Sessions | WiFiLease{% endblock %}{% block breadcrumb %}Sessions{% endblock %}
+{% block content %}
+<div class="page-heading"><div><div class="eyebrow">Live usage monitoring</div><h1>Customer sessions</h1><p>Review activation, expiry and simulated data usage for each customer.</p></div></div>
+<section class="panel"><div class="panel-head"><div><h2>Session activity</h2><p class="panel-sub">Remaining allowance is calculated by WiFiLease's prototype logic.</p></div><span class="badge">{{ sessions|length }} records</span></div>
+<div class="table-wrap"><table><thead><tr><th>Customer</th><th>Contact</th><th>Voucher / package</th><th>Started</th><th>Expires</th><th>Usage</th><th>Remaining</th><th>Status</th><th>Record usage</th></tr></thead><tbody>
+{% for session in sessions %}<tr><td><strong>{{ session.full_name or "Not provided" }}</strong><br><span class="hint">@{{ session.username }}</span></td><td>{{ session.email or "—" }}<br>{{ session.phone or "—" }}</td><td><strong>{{ session.package_name }}</strong><br><span class="hint">{{ session.code }} · {{ session.package_type }}</span></td><td>{{ session.started_at }}</td><td>{{ session.expires_at or "No time limit" }}</td><td>{{ "%.2f"|format(session.data_used_mb or 0) }} MB</td><td>{% if session.package_type == "data" %}{{ "%.2f"|format(session.remaining) }} MB{% elif session.remaining is none %}No time limit{% else %}{{ session.remaining }} min{% endif %}</td><td><span class="badge {{ session.status }}">{{ session.status }}</span></td><td>{% if session.package_type == "data" and session.status == "active" %}<form method="POST" action="{{ url_for('record_usage', session_id=session.id) }}"><input type="number" name="amount_mb" placeholder="MB" min="0.01" step="0.01" required style="min-width:85px;padding:7px;margin-bottom:5px"><button class="btn small" type="submit">Add usage</button></form>{% else %}<span class="hint">Not available</span>{% endif %}</td></tr>
+{% else %}<tr><td class="empty" colspan="9">No customer sessions found. Activate a voucher to create the first session.</td></tr>{% endfor %}
+</tbody></table></div></section>
+{% endblock %}

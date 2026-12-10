@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Customer access | WiFiLease{% endblock %}{% block breadcrumb %}Customer access{% endblock %}
+{% block content %}
+<div class="page-heading"><div><div class="eyebrow">Customer onboarding</div><h1>Activate Wi-Fi access</h1><p>Register customer details and redeem a valid voucher code.</p></div></div>
+<section class="panel customer-panel"><div class="panel-head"><div><h2>Customer details</h2><p class="panel-sub">All fields are required to activate the package.</p></div><span class="stat-icon">◎</span></div>
+<form method="POST">
+<div class="field"><label for="full_name">Full name</label><input id="full_name" type="text" name="full_name" placeholder="Enter customer's full name" required></div>
+<div class="form-grid"><div class="field"><label for="username">Username</label><input id="username" type="text" name="username" placeholder="Choose a username" required></div><div class="field"><label for="phone">Phone number</label><input id="phone" type="tel" name="phone" placeholder="+256..." required></div></div>
+<div class="field"><label for="email">Email address</label><input id="email" type="email" name="email" placeholder="name@example.com" required></div>
+<div class="field"><label for="code">Voucher code</label><input id="code" type="text" name="code" placeholder="e.g. WIFI-A82K91" required style="text-transform:uppercase"><div class="hint">Voucher codes are generated from the Vouchers page.</div></div>
+<button class="btn" type="submit">Activate package →</button></form></section>
+{% endblock %}
